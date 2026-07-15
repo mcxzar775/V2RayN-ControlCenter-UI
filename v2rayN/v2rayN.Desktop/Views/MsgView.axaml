@@ -70,6 +70,8 @@
         <avaloniaEdit:TextEditor
             Name="txtMsg"
             Margin="{StaticResource Margin8}"
+            Background="#4DFFFFFF"
+            Foreground="#172033"
             IsReadOnly="True"
             VerticalScrollBarVisibility="Auto"
             WordWrap="True">

@@ -99,6 +99,10 @@
             </WrapPanel>
             <DataGrid
                 x:Name="lstProfiles"
+                Background="#66FFFFFF"
+                RowBackground="#58FFFFFF"
+                AlternatingRowBackground="#3DFFFFFF"
+                BorderBrush="#80CBD5E1"
                 materialDesign:DataGridAssist.CellPadding="2,2"
                 AutoGenerateColumns="False"
                 BorderThickness="1"

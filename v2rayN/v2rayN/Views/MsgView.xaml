@@ -74,6 +74,8 @@
         </WrapPanel>
         <TextBox
             Name="txtMsg"
+            Background="#4DFFFFFF"
+            Foreground="#172033"
             VerticalAlignment="Stretch"
             AcceptsReturn="True"
             BorderThickness="0"

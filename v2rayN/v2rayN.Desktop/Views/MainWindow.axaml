@@ -43,21 +43,38 @@
             <Setter Property="Height" Value="38" />
             <Setter Property="Padding" Value="14,0" />
             <Setter Property="Margin" Value="0,0,8,0" />
-            <Setter Property="Background" Value="#F2FFFFFF" />
+            <Setter Property="Background" Value="#D8FFFFFF" />
             <Setter Property="Foreground" Value="#172033" />
             <Setter Property="BorderBrush" Value="#E4EAF2" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="8" />
         </Style>
         <Style Selector="Button.quickAction:pointerover">
-            <Setter Property="Background" Value="#FFFFFFFF" />
+            <Setter Property="Background" Value="#EEFFFFFF" />
         </Style>
         <Style Selector="Border.card">
-            <Setter Property="Background" Value="#F2FFFFFF" />
+            <Setter Property="Background" Value="#B8FFFFFF" />
             <Setter Property="BorderBrush" Value="#E4EAF2" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="12" />
             <Setter Property="Padding" Value="18" />
+        </Style>
+        <Style Selector=".glassWorkspace TabControl">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector=".glassWorkspace TabItem">
+            <Setter Property="Background" Value="#70FFFFFF" />
+        </Style>
+        <Style Selector=".glassWorkspace TextBox">
+            <Setter Property="Background" Value="#A8FFFFFF" />
+        </Style>
+        <Style Selector=".glassWorkspace DataGrid">
+            <Setter Property="Background" Value="#66FFFFFF" />
+            <Setter Property="RowBackground" Value="#58FFFFFF" />
+            <Setter Property="AlternatingRowBackground" Value="#3DFFFFFF" />
+        </Style>
+        <Style Selector=".glassWorkspace DataGridColumnHeader">
+            <Setter Property="Background" Value="#9EFFFFFF" />
         </Style>
         <Style Selector="TextBlock.metricTitle">
             <Setter Property="Foreground" Value="#667085" />
@@ -81,7 +98,7 @@
                 IsHitTestVisible="False"
                 Source="/Assets/ControlCenterBackground.png"
                 Stretch="UniformToFill" />
-            <Border IsHitTestVisible="False" Background="#5204070D" />
+            <Border IsHitTestVisible="False" Background="#3004070D" />
 
             <Grid ColumnDefinitions="236,*">
             <!-- Full feature navigation -->
@@ -197,13 +214,13 @@
 
             <!-- Main dashboard. Force a light surface theme so embedded v2rayN views
                  never render light text on light glass panels. -->
-            <ThemeVariantScope Grid.Column="1" RequestedThemeVariant="Light">
+            <ThemeVariantScope Grid.Column="1" Classes="glassWorkspace" RequestedThemeVariant="Light">
                 <Grid RowDefinitions="72,Auto,*,Auto">
                 <Border
                     Grid.Row="0"
                     Padding="22,0"
-                    Background="#EEFFFFFF"
-                    BorderBrush="#D9E4EAF2"
+                    Background="#C8FFFFFF"
+                    BorderBrush="#80E4EAF2"
                     BorderThickness="0,0,0,1">
                     <Grid ColumnDefinitions="*,Auto">
                         <StackPanel VerticalAlignment="Center">
@@ -314,8 +331,8 @@
                     Grid.Row="2"
                     Margin="18,0,18,12"
                     Padding="8"
-                    Background="#F4FFFFFF"
-                    BorderBrush="#D9E4EAF2"
+                    Background="#9EFFFFFF"
+                    BorderBrush="#80E4EAF2"
                     BorderThickness="1"
                     CornerRadius="12">
                     <Grid>
@@ -350,7 +367,7 @@
                     </Grid>
                 </Border>
 
-                <Border Grid.Row="3" Background="#F2FFFFFF" BorderBrush="#D9E4EAF2" BorderThickness="0,1,0,0">
+                <Border Grid.Row="3" Background="#C0FFFFFF" BorderBrush="#80E4EAF2" BorderThickness="0,1,0,0">
                     <ContentControl x:Name="contentStatusBarView" />
                 </Border>
                 </Grid>
