@@ -66,3 +66,7 @@ dotnet build v2rayN.Desktop/v2rayN.Desktop.csproj -c Release
 ## 说明
 
 当前改版主要重构主窗口信息架构与 IP 检测模块，底层节点处理、核心启动、订阅解析、路由、DNS、测速、配置存储等业务代码未替换，从而最大限度降低功能回归风险。
+
+## GlobalHotKeys 编译依赖修复
+
+已补齐 `v2rayN/GlobalHotKeys/src/GlobalHotKeys/` 官方源码，修复 GitHub 上传源码 ZIP 后子模块内容缺失导致的 `CS0246` 和 `MSB9008` 编译错误。
