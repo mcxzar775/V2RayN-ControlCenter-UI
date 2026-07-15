@@ -1,0 +1,21 @@
+v2rayN Control Center 背景修复说明
+================================
+
+本次修复：
+1. 使用用户提供的“【哲风壁纸】五角星-党建 (1).png”作为主窗口背景。
+2. Avalonia 主界面采用 UniformToFill 等比例裁切，窗口缩放时不会拉伸变形。
+3. 增加深色遮罩，避免背景过亮干扰侧栏。
+4. 顶部、IP 检测卡片、节点工作区与状态栏改为高不透明度玻璃面板。
+5. 修复 Avalonia 深色主题下，原 v2rayN 节点列表出现“白字叠在白底上”的显示问题：
+   主工作区使用独立 Light ThemeVariantScope，保证内嵌节点、日志、代理组和连接页面文字清晰。
+6. 同步修改 WPF Windows 界面，两个 Windows 工作流均可使用同一背景。
+7. 保留之前的 GlobalHotKeys 无子模块修复。
+
+覆盖补丁上传位置：
+- 请把补丁 ZIP 解压后的 v2rayN 文件夹上传到 GitHub 仓库根目录，并覆盖同名文件。
+- 不要把整个补丁文件夹再套一层目录。
+
+重新编译：
+Actions -> release Windows desktop (Avalonia UI) -> Run workflow -> x64
+
+不要点击旧失败记录中的 Re-run jobs；必须新建一次 Run workflow，才能使用最新提交。

@@ -28,10 +28,10 @@
 
             <BooleanToVisibilityConverter x:Key="BoolToVisConverter" />
             <SolidColorBrush x:Key="ShellBrush" Color="#0B1220" />
-            <SolidColorBrush x:Key="SidebarBrush" Color="#111A2B" />
+            <SolidColorBrush x:Key="SidebarBrush" Color="#F2111A2B" />
             <SolidColorBrush x:Key="SidebarHoverBrush" Color="#1B2940" />
-            <SolidColorBrush x:Key="WorkspaceBrush" Color="#F3F6FA" />
-            <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="WorkspaceBrush" Color="#EEFFFFFF" />
+            <SolidColorBrush x:Key="CardBrush" Color="#F2FFFFFF" />
             <SolidColorBrush x:Key="AccentBrush" Color="#2979FF" />
             <SolidColorBrush x:Key="AccentSoftBrush" Color="#E8F1FF" />
             <SolidColorBrush x:Key="PrimaryTextBrush" Color="#172033" />
@@ -134,7 +134,16 @@
         CloseOnClickAway="True"
         Identifier="RootDialog"
         SnackbarMessageQueue="{Binding ElementName=MainSnackbar, Path=MessageQueue}">
-        <Grid Background="{StaticResource WorkspaceBrush}">
+        <Grid ClipToBounds="True">
+            <Grid.Background>
+                <ImageBrush
+                    AlignmentX="Center"
+                    AlignmentY="Center"
+                    ImageSource="/Resources/ControlCenterBackground.png"
+                    Stretch="UniformToFill" />
+            </Grid.Background>
+            <Border Background="#5204070D" IsHitTestVisible="False" />
+            <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="236" />
                 <ColumnDefinition Width="*" />
@@ -333,7 +342,7 @@
                 <Border
                     Grid.Row="0"
                     Padding="22,0"
-                    Background="White"
+                    Background="#EEFFFFFF"
                     BorderBrush="{StaticResource BorderBrushSoft}"
                     BorderThickness="0,0,0,1">
                     <Grid>
@@ -492,7 +501,7 @@
                     Grid.Row="2"
                     Margin="18,0,18,12"
                     Padding="8"
-                    Background="White"
+                    Background="#EEFFFFFF"
                     BorderBrush="{StaticResource BorderBrushSoft}"
                     BorderThickness="1"
                     CornerRadius="12">
@@ -546,11 +555,12 @@
 
                 <Border
                     Grid.Row="3"
-                    Background="White"
+                    Background="#EEFFFFFF"
                     BorderBrush="{StaticResource BorderBrushSoft}"
                     BorderThickness="0,1,0,0">
                     <ContentControl x:Name="contentStatusBarView" />
                 </Border>
+            </Grid>
             </Grid>
         </Grid>
     </materialDesign:DialogHost>
