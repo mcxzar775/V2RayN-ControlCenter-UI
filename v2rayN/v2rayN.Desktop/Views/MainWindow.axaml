@@ -71,7 +71,6 @@
         <Style Selector=".glassWorkspace DataGrid">
             <Setter Property="Background" Value="#66FFFFFF" />
             <Setter Property="RowBackground" Value="#58FFFFFF" />
-            <Setter Property="AlternatingRowBackground" Value="#3DFFFFFF" />
         </Style>
         <Style Selector=".glassWorkspace DataGridColumnHeader">
             <Setter Property="Background" Value="#9EFFFFFF" />

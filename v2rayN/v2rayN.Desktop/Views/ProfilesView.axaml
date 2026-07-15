@@ -103,7 +103,6 @@
                 x:Name="lstProfiles"
                 Background="#66FFFFFF"
                 RowBackground="#58FFFFFF"
-                AlternatingRowBackground="#3DFFFFFF"
                 BorderBrush="#80CBD5E1"
                 AutoGenerateColumns="False"
                 BorderThickness="1"
