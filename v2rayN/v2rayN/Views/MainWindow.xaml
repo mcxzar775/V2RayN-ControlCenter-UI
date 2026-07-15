@@ -1,0 +1,557 @@
+<base:WindowBase
+    x:Class="v2rayN.Views.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:base="clr-namespace:v2rayN.Base"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="v2rayN Control Center"
+    Width="1380"
+    Height="880"
+    MinWidth="1040"
+    MinHeight="680"
+    x:TypeArguments="vms:MainWindowViewModel"
+    Icon="/Resources/v2rayN.ico"
+    ResizeMode="CanResizeWithGrip"
+    ShowInTaskbar="True"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Popupbox.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <BooleanToVisibilityConverter x:Key="BoolToVisConverter" />
+            <SolidColorBrush x:Key="ShellBrush" Color="#0B1220" />
+            <SolidColorBrush x:Key="SidebarBrush" Color="#111A2B" />
+            <SolidColorBrush x:Key="SidebarHoverBrush" Color="#1B2940" />
+            <SolidColorBrush x:Key="WorkspaceBrush" Color="#F3F6FA" />
+            <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="AccentBrush" Color="#2979FF" />
+            <SolidColorBrush x:Key="AccentSoftBrush" Color="#E8F1FF" />
+            <SolidColorBrush x:Key="PrimaryTextBrush" Color="#172033" />
+            <SolidColorBrush x:Key="SecondaryTextBrush" Color="#667085" />
+            <SolidColorBrush x:Key="SidebarTextBrush" Color="#E6ECF5" />
+            <SolidColorBrush x:Key="SidebarMutedBrush" Color="#93A4BD" />
+            <SolidColorBrush x:Key="BorderBrushSoft" Color="#E4EAF2" />
+
+            <Style x:Key="SidebarMenuStyle" TargetType="Menu">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Foreground" Value="{StaticResource SidebarTextBrush}" />
+                <Setter Property="Margin" Value="10,2" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            </Style>
+
+            <Style x:Key="SidebarTopMenuItemStyle" TargetType="MenuItem">
+                <Setter Property="Foreground" Value="{StaticResource SidebarTextBrush}" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Padding" Value="12,10" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="ItemContainerStyle">
+                    <Setter.Value>
+                        <Style TargetType="MenuItem">
+                            <Setter Property="Foreground" Value="#172033" />
+                            <Setter Property="FontSize" Value="13" />
+                            <Setter Property="Padding" Value="10,7" />
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="{StaticResource SidebarHoverBrush}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="QuickActionButtonStyle" TargetType="Button">
+                <Setter Property="Height" Value="38" />
+                <Setter Property="Padding" Value="14,0" />
+                <Setter Property="Margin" Value="0,0,8,0" />
+                <Setter Property="Background" Value="#FFFFFF" />
+                <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BorderBrushSoft}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border
+                                x:Name="Border"
+                                Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Border" Property="Background" Value="#F2F6FC" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Border" Property="Background" Value="#E8F1FF" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.45" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="CardStyle" TargetType="Border">
+                <Setter Property="Background" Value="{StaticResource CardBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BorderBrushSoft}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="Padding" Value="18" />
+            </Style>
+
+            <Style x:Key="MetricTitleStyle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+
+            <Style x:Key="MetricValueStyle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <materialDesign:DialogHost
+        materialDesign:TransitionAssist.DisableTransitions="True"
+        CloseOnClickAway="True"
+        Identifier="RootDialog"
+        SnackbarMessageQueue="{Binding ElementName=MainSnackbar, Path=MessageQueue}">
+        <Grid Background="{StaticResource WorkspaceBrush}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="236" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Left navigation. Every original command remains available here. -->
+            <Border Grid.Column="0" Background="{StaticResource SidebarBrush}">
+                <DockPanel LastChildFill="True">
+                    <StackPanel Margin="20,24,20,18" DockPanel.Dock="Top">
+                        <StackPanel Orientation="Horizontal">
+                            <Border
+                                Width="42"
+                                Height="42"
+                                Background="{StaticResource AccentBrush}"
+                                CornerRadius="11">
+                                <materialDesign:PackIcon
+                                    Width="24"
+                                    Height="24"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Foreground="White"
+                                    Kind="ShieldLockOutline" />
+                            </Border>
+                            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock
+                                    Foreground="White"
+                                    FontSize="17"
+                                    FontWeight="Bold"
+                                    Text="v2rayN" />
+                                <TextBlock
+                                    Foreground="{StaticResource SidebarMutedBrush}"
+                                    FontSize="11"
+                                    Text="NETWORK CONTROL CENTER" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel DockPanel.Dock="Bottom" Margin="16,10,16,18">
+                        <Separator Margin="0,6,0,12" Background="#2A3850" />
+                        <TextBlock
+                            Margin="8,0,8,8"
+                            Foreground="{StaticResource SidebarMutedBrush}"
+                            FontSize="11"
+                            Text="SYSTEM" />
+                        <Menu Style="{StaticResource SidebarMenuStyle}">
+                            <MenuItem x:Name="menuReload" Style="{StaticResource SidebarTopMenuItemStyle}">
+                                <MenuItem.Header>
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Margin="0,0,12,0" Kind="Reload" />
+                                        <TextBlock Text="重载核心" />
+                                    </StackPanel>
+                                </MenuItem.Header>
+                            </MenuItem>
+                        </Menu>
+                        <Menu Style="{StaticResource SidebarMenuStyle}">
+                            <MenuItem x:Name="menuPromotion" Style="{StaticResource SidebarTopMenuItemStyle}">
+                                <MenuItem.Header>
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Margin="0,0,12,0" Kind="BullhornOutline" />
+                                        <TextBlock Text="项目与公告" />
+                                    </StackPanel>
+                                </MenuItem.Header>
+                            </MenuItem>
+                        </Menu>
+                        <Menu Style="{StaticResource SidebarMenuStyle}">
+                            <MenuItem x:Name="menuClose" Style="{StaticResource SidebarTopMenuItemStyle}">
+                                <MenuItem.Header>
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Margin="0,0,12,0" Kind="LogoutVariant" />
+                                        <TextBlock Text="退出程序" />
+                                    </StackPanel>
+                                </MenuItem.Header>
+                            </MenuItem>
+                        </Menu>
+                    </StackPanel>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="6,0,6,20">
+                            <TextBlock
+                                Margin="22,8,22,6"
+                                Foreground="{StaticResource SidebarMutedBrush}"
+                                FontSize="11"
+                                Text="WORKSPACE" />
+
+                            <Menu Style="{StaticResource SidebarMenuStyle}">
+                                <MenuItem Style="{StaticResource SidebarTopMenuItemStyle}">
+                                    <MenuItem.Header>
+                                        <StackPanel Orientation="Horizontal">
+                                            <materialDesign:PackIcon Margin="0,0,12,0" Kind="ServerNetwork" />
+                                            <TextBlock Text="节点管理" />
+                                        </StackPanel>
+                                    </MenuItem.Header>
+                                    <MenuItem x:Name="menuAddServerViaClipboard" Header="从剪贴板导入" InputGestureText="Ctrl+V" />
+                                    <MenuItem x:Name="menuAddServerViaScan" Header="扫描屏幕二维码" InputGestureText="Ctrl+S" />
+                                    <MenuItem x:Name="menuAddServerViaImage" Header="识别图片二维码" />
+                                    <MenuItem x:Name="menuAddCustomServer" Header="添加自定义配置" />
+                                    <MenuItem x:Name="menuAddPolicyGroupServer" Header="添加策略组" />
+                                    <MenuItem x:Name="menuAddProxyChainServer" Header="添加代理链" />
+                                    <Separator />
+                                    <MenuItem x:Name="menuAddVmessServer" Header="添加 VMess 节点" />
+                                    <MenuItem x:Name="menuAddVlessServer" Header="添加 VLESS 节点" />
+                                    <MenuItem x:Name="menuAddShadowsocksServer" Header="添加 Shadowsocks 节点" />
+                                    <MenuItem x:Name="menuAddTrojanServer" Header="添加 Trojan 节点" />
+                                    <MenuItem x:Name="menuAddHysteria2Server" Header="添加 Hysteria2 节点" />
+                                    <MenuItem x:Name="menuAddWireguardServer" Header="添加 WireGuard 节点" />
+                                    <MenuItem x:Name="menuAddSocksServer" Header="添加 SOCKS 节点" />
+                                    <MenuItem x:Name="menuAddHttpServer" Header="添加 HTTP 节点" />
+                                    <Separator />
+                                    <MenuItem x:Name="menuAddTuicServer" Header="添加 TUIC 节点" />
+                                    <MenuItem x:Name="menuAddAnytlsServer" Header="添加 AnyTLS 节点" />
+                                    <MenuItem x:Name="menuAddNaiveServer" Header="添加 NaiveProxy 节点" />
+                                </MenuItem>
+                            </Menu>
+
+                            <Menu Style="{StaticResource SidebarMenuStyle}">
+                                <MenuItem Style="{StaticResource SidebarTopMenuItemStyle}">
+                                    <MenuItem.Header>
+                                        <StackPanel Orientation="Horizontal">
+                                            <materialDesign:PackIcon Margin="0,0,12,0" Kind="LinkVariant" />
+                                            <TextBlock Text="订阅管理" />
+                                        </StackPanel>
+                                    </MenuItem.Header>
+                                    <MenuItem x:Name="menuSubSetting" Header="订阅分组设置" />
+                                    <Separator />
+                                    <MenuItem x:Name="menuSubUpdate" Header="更新全部订阅" />
+                                    <MenuItem x:Name="menuSubUpdateViaProxy" Header="通过代理更新全部订阅" />
+                                    <MenuItem x:Name="menuSubGroupUpdate" Header="更新当前分组订阅" />
+                                    <MenuItem x:Name="menuSubGroupUpdateViaProxy" Header="通过代理更新当前分组" />
+                                </MenuItem>
+                            </Menu>
+
+                            <Menu Style="{StaticResource SidebarMenuStyle}">
+                                <MenuItem Style="{StaticResource SidebarTopMenuItemStyle}">
+                                    <MenuItem.Header>
+                                        <StackPanel Orientation="Horizontal">
+                                            <materialDesign:PackIcon Margin="0,0,12,0" Kind="TuneVariant" />
+                                            <TextBlock Text="网络设置" />
+                                        </StackPanel>
+                                    </MenuItem.Header>
+                                    <MenuItem x:Name="menuOptionSetting" Header="参数设置" />
+                                    <MenuItem x:Name="menuRoutingSetting" Header="路由设置" />
+                                    <MenuItem x:Name="menuDNSSetting" Header="DNS 设置" />
+                                    <MenuItem x:Name="menuFullConfigTemplate" Header="完整配置模板" />
+                                    <MenuItem x:Name="menuGlobalHotkeySetting" Header="全局快捷键" />
+                                    <Separator />
+                                    <MenuItem x:Name="menuRebootAsAdmin" Header="以管理员身份重启" />
+                                    <MenuItem x:Name="menuSettingsSetUWP" Header="UWP 回环设置" />
+                                    <MenuItem x:Name="menuClearServerStatistics" Header="清除节点统计" />
+                                    <MenuItem Header="区域预设">
+                                        <MenuItem x:Name="menuRegionalPresetsDefault" Header="默认预设" />
+                                        <MenuItem x:Name="menuRegionalPresetsRussia" Header="俄罗斯预设" />
+                                        <MenuItem x:Name="menuRegionalPresetsIran" Header="伊朗预设" />
+                                    </MenuItem>
+                                </MenuItem>
+                            </Menu>
+
+                            <Menu Style="{StaticResource SidebarMenuStyle}">
+                                <MenuItem Style="{StaticResource SidebarTopMenuItemStyle}">
+                                    <MenuItem.Header>
+                                        <StackPanel Orientation="Horizontal">
+                                            <materialDesign:PackIcon Margin="0,0,12,0" Kind="ToolboxOutline" />
+                                            <TextBlock Text="工具箱" />
+                                        </StackPanel>
+                                    </MenuItem.Header>
+                                    <MenuItem x:Name="menuBackupAndRestore" Header="备份与恢复" />
+                                    <MenuItem x:Name="menuOpenTheFileLocation" Header="打开程序目录" />
+                                </MenuItem>
+                            </Menu>
+
+                            <Menu Style="{StaticResource SidebarMenuStyle}">
+                                <MenuItem x:Name="menuHelp" Style="{StaticResource SidebarTopMenuItemStyle}">
+                                    <MenuItem.Header>
+                                        <StackPanel Orientation="Horizontal">
+                                            <materialDesign:PackIcon Margin="0,0,12,0" Kind="HelpCircleOutline" />
+                                            <TextBlock Text="帮助与更新" />
+                                        </StackPanel>
+                                    </MenuItem.Header>
+                                    <MenuItem x:Name="menuCheckUpdate" Header="检查更新" />
+                                    <Separator />
+                                </MenuItem>
+                            </Menu>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <!-- Main content -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="72" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Border
+                    Grid.Row="0"
+                    Padding="22,0"
+                    Background="White"
+                    BorderBrush="{StaticResource BorderBrushSoft}"
+                    BorderThickness="0,0,0,1">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock
+                                Foreground="{StaticResource PrimaryTextBrush}"
+                                FontSize="20"
+                                FontWeight="Bold"
+                                Text="代理控制台" />
+                            <TextBlock
+                                Margin="0,3,0,0"
+                                Foreground="{StaticResource SecondaryTextBrush}"
+                                FontSize="12"
+                                Text="节点、订阅、路由、DNS、TUN、连接与核心状态集中管理" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Orientation="Horizontal">
+                            <Button Style="{StaticResource QuickActionButtonStyle}" Command="{Binding AddServerViaClipboardCmd}">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Margin="0,0,7,0" Kind="ClipboardArrowDownOutline" />
+                                    <TextBlock Text="粘贴导入" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource QuickActionButtonStyle}" Command="{Binding SubUpdateCmd}">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Margin="0,0,7,0" Kind="CloudSyncOutline" />
+                                    <TextBlock Text="更新订阅" />
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource QuickActionButtonStyle}" Command="{Binding ReloadCmd}">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Margin="0,0,7,0" Kind="Reload" />
+                                    <TextBlock Text="重载核心" />
+                                </StackPanel>
+                            </Button>
+                            <Button
+                                x:Name="btnNewUpdate"
+                                Style="{StaticResource QuickActionButtonStyle}"
+                                Background="{StaticResource AccentSoftBrush}"
+                                Foreground="{StaticResource AccentBrush}"
+                                Visibility="Collapsed">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Margin="0,0,7,0" Kind="Update" />
+                                    <TextBlock Text="发现新版本" />
+                                </StackPanel>
+                            </Button>
+                            <ContentControl x:Name="pbTheme" Margin="4,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Direct IP / proxy exit IP detector -->
+                <Border
+                    Grid.Row="1"
+                    Margin="18,16,18,12"
+                    Style="{StaticResource CardStyle}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.15*" />
+                            <ColumnDefinition Width="1.15*" />
+                            <ColumnDefinition Width="1.7*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,18,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="32" Height="32" Background="#EEF2F7" CornerRadius="8">
+                                    <materialDesign:PackIcon HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#52606D" Kind="Laptop" />
+                                </Border>
+                                <StackPanel Margin="10,0,0,0">
+                                    <TextBlock Style="{StaticResource MetricTitleStyle}" Text="直连公网 IP" />
+                                    <TextBlock Style="{StaticResource MetricValueStyle}" Text="{Binding IpCheckViewModel.DirectIp}" />
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Margin="42,8,0,0" Orientation="Horizontal">
+                                <TextBlock Foreground="{StaticResource SecondaryTextBrush}" Text="地区：" />
+                                <TextBlock Foreground="{StaticResource PrimaryTextBrush}" Text="{Binding IpCheckViewModel.DirectCountry}" />
+                                <TextBlock Margin="18,0,0,0" Foreground="{StaticResource SecondaryTextBrush}" Text="延迟：" />
+                                <TextBlock Foreground="{StaticResource PrimaryTextBrush}" Text="{Binding IpCheckViewModel.DirectLatency}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <Border Grid.Column="1" Padding="18,0" BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="1,0,0,0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="32" Height="32" Background="{StaticResource AccentSoftBrush}" CornerRadius="8">
+                                        <materialDesign:PackIcon HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource AccentBrush}" Kind="EarthArrowRight" />
+                                    </Border>
+                                    <StackPanel Margin="10,0,0,0">
+                                        <TextBlock Style="{StaticResource MetricTitleStyle}" Text="代理出口 IP" />
+                                        <TextBlock Style="{StaticResource MetricValueStyle}" Text="{Binding IpCheckViewModel.ProxyIp}" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Margin="42,8,0,0" Orientation="Horizontal">
+                                    <TextBlock Foreground="{StaticResource SecondaryTextBrush}" Text="地区：" />
+                                    <TextBlock Foreground="{StaticResource PrimaryTextBrush}" Text="{Binding IpCheckViewModel.ProxyCountry}" />
+                                    <TextBlock Margin="18,0,0,0" Foreground="{StaticResource SecondaryTextBrush}" Text="延迟：" />
+                                    <TextBlock Foreground="{StaticResource PrimaryTextBrush}" Text="{Binding IpCheckViewModel.ProxyLatency}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Padding="18,0" BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="1,0,0,0">
+                            <StackPanel VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="9" Height="9" Margin="0,0,8,0" Fill="{StaticResource AccentBrush}" />
+                                    <TextBlock
+                                        Foreground="{StaticResource PrimaryTextBrush}"
+                                        FontSize="15"
+                                        FontWeight="SemiBold"
+                                        Text="{Binding IpCheckViewModel.ProxyStatus}" />
+                                </StackPanel>
+                                <TextBlock
+                                    Margin="0,6,0,0"
+                                    Foreground="{StaticResource SecondaryTextBrush}"
+                                    FontSize="12"
+                                    Text="{Binding IpCheckViewModel.ProxyStatusDetail}"
+                                    TextTrimming="CharacterEllipsis"
+                                    ToolTip="{Binding IpCheckViewModel.ProxyStatusDetail}" />
+                                <TextBlock
+                                    Margin="0,5,0,0"
+                                    Foreground="#98A2B3"
+                                    FontSize="11"
+                                    Text="{Binding IpCheckViewModel.LastChecked}" />
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel Grid.Column="3" Margin="18,0,0,0" VerticalAlignment="Center">
+                            <Button
+                                MinWidth="112"
+                                Height="38"
+                                Padding="14,0"
+                                Background="{StaticResource AccentBrush}"
+                                BorderThickness="0"
+                                Command="{Binding IpCheckViewModel.RefreshCmd}"
+                                Cursor="Hand"
+                                Foreground="White">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Margin="0,0,7,0" Kind="Radar" />
+                                    <TextBlock Text="重新检测" />
+                                </StackPanel>
+                            </Button>
+                            <ProgressBar
+                                Height="3"
+                                Margin="0,8,0,0"
+                                IsIndeterminate="{Binding IpCheckViewModel.IsChecking}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Existing v2rayN functional workspace. All original pages are retained. -->
+                <Border
+                    Grid.Row="2"
+                    Margin="18,0,18,12"
+                    Padding="8"
+                    Background="White"
+                    BorderBrush="{StaticResource BorderBrushSoft}"
+                    BorderThickness="1"
+                    CornerRadius="12">
+                    <Grid>
+                        <Grid x:Name="gridMain" Visibility="Collapsed">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.25*" />
+                                <ColumnDefinition Width="7" />
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+                            <ContentControl x:Name="tabProfiles" Grid.Column="0" />
+                            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="#E9EDF3" />
+                            <TabControl x:Name="tabMain" Grid.Column="2">
+                                <TabItem x:Name="tabMsgView" Header="运行日志" />
+                                <TabItem x:Name="tabClashProxies" Header="代理组" />
+                                <TabItem x:Name="tabClashConnections" Header="活动连接" />
+                            </TabControl>
+                        </Grid>
+
+                        <Grid x:Name="gridMain1" Visibility="Collapsed">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="1.25*" />
+                                <RowDefinition Height="7" />
+                                <RowDefinition Height="1*" />
+                            </Grid.RowDefinitions>
+                            <ContentControl x:Name="tabProfiles1" Grid.Row="0" />
+                            <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" Background="#E9EDF3" />
+                            <TabControl x:Name="tabMain1" Grid.Row="2" TabStripPlacement="Left">
+                                <TabItem x:Name="tabMsgView1" Header="运行日志" />
+                                <TabItem x:Name="tabClashProxies1" Header="代理组" />
+                                <TabItem x:Name="tabClashConnections1" Header="活动连接" />
+                            </TabControl>
+                        </Grid>
+
+                        <Grid x:Name="gridMain2" Visibility="Collapsed">
+                            <TabControl x:Name="tabMain2" TabStripPlacement="Left">
+                                <TabItem x:Name="tabProfiles2" Header="节点列表" />
+                                <TabItem x:Name="tabMsgView2" Header="运行日志" />
+                                <TabItem x:Name="tabClashProxies2" Header="代理组" />
+                                <TabItem x:Name="tabClashConnections2" Header="活动连接" />
+                            </TabControl>
+                        </Grid>
+
+                        <materialDesign:Snackbar
+                            x:Name="MainSnackbar"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Bottom"
+                            MessageQueue="{materialDesign:MessageQueue}" />
+                    </Grid>
+                </Border>
+
+                <Border
+                    Grid.Row="3"
+                    Background="White"
+                    BorderBrush="{StaticResource BorderBrushSoft}"
+                    BorderThickness="0,1,0,0">
+                    <ContentControl x:Name="contentStatusBarView" />
+                </Border>
+            </Grid>
+        </Grid>
+    </materialDesign:DialogHost>
+</base:WindowBase>

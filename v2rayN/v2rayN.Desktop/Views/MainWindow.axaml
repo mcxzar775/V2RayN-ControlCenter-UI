@@ -1,0 +1,350 @@
+<Window
+    x:Class="v2rayN.Desktop.Views.MainWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:dialogHost="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="v2rayN Control Center"
+    Width="1380"
+    Height="880"
+    MinWidth="1040"
+    MinHeight="680"
+    x:DataType="vms:MainWindowViewModel"
+    Design.DataContext="{x:Static dd:DesignData.MainWindow}"
+    Icon="/Assets/NotifyIcon1.ico"
+    ShowInTaskbar="True"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+
+    <Window.Styles>
+        <Style Selector="Menu.sideMenu">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#E6ECF5" />
+            <Setter Property="Margin" Value="10,2" />
+        </Style>
+        <Style Selector="MenuItem.sideItem">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#E6ECF5" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style Selector="MenuItem.sideItem:pointerover">
+            <Setter Property="Background" Value="#1B2940" />
+        </Style>
+        <Style Selector="Menu.sideMenu MenuItem MenuItem">
+            <Setter Property="Foreground" Value="#172033" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style Selector="Button.quickAction">
+            <Setter Property="Height" Value="38" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="Foreground" Value="#172033" />
+            <Setter Property="BorderBrush" Value="#E4EAF2" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+        </Style>
+        <Style Selector="Button.quickAction:pointerover">
+            <Setter Property="Background" Value="#F2F6FC" />
+        </Style>
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#E4EAF2" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="18" />
+        </Style>
+        <Style Selector="TextBlock.metricTitle">
+            <Setter Property="Foreground" Value="#667085" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="TextBlock.metricValue">
+            <Setter Property="Foreground" Value="#172033" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+    </Window.Styles>
+
+    <dialogHost:DialogHost
+        Background="#F3F6FA"
+        CloseOnClickAway="True"
+        DisableOpeningAnimation="True">
+        <Grid ColumnDefinitions="236,*">
+            <!-- Full feature navigation -->
+            <Border Grid.Column="0" Background="#111A2B">
+                <Grid RowDefinitions="Auto,*,Auto">
+                    <StackPanel Grid.Row="0" Margin="20,24,20,18">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="42" Height="42" Background="#2979FF" CornerRadius="11">
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Foreground="White"
+                                    FontSize="21"
+                                    FontWeight="Bold"
+                                    Text="V" />
+                            </Border>
+                            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Foreground="White" FontSize="17" FontWeight="Bold" Text="v2rayN" />
+                                <TextBlock Foreground="#93A4BD" FontSize="11" Text="NETWORK CONTROL CENTER" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="6,0,6,20">
+                            <TextBlock Margin="22,8,22,6" Foreground="#93A4BD" FontSize="11" Text="WORKSPACE" />
+
+                            <Menu Classes="sideMenu">
+                                <MenuItem Classes="sideItem" Header="▦  节点管理">
+                                    <MenuItem x:Name="menuAddServerViaClipboard" Header="从剪贴板导入" InputGesture="Ctrl+V" />
+                                    <MenuItem x:Name="menuAddServerViaScan" Header="扫描屏幕二维码" InputGesture="Ctrl+S" />
+                                    <MenuItem x:Name="menuAddServerViaImage" Header="识别图片二维码" />
+                                    <MenuItem x:Name="menuAddCustomServer" Header="添加自定义配置" />
+                                    <MenuItem x:Name="menuAddPolicyGroupServer" Header="添加策略组" />
+                                    <MenuItem x:Name="menuAddProxyChainServer" Header="添加代理链" />
+                                    <Separator />
+                                    <MenuItem x:Name="menuAddVmessServer" Header="添加 VMess 节点" />
+                                    <MenuItem x:Name="menuAddVlessServer" Header="添加 VLESS 节点" />
+                                    <MenuItem x:Name="menuAddShadowsocksServer" Header="添加 Shadowsocks 节点" />
+                                    <MenuItem x:Name="menuAddTrojanServer" Header="添加 Trojan 节点" />
+                                    <MenuItem x:Name="menuAddHysteria2Server" Header="添加 Hysteria2 节点" />
+                                    <MenuItem x:Name="menuAddWireguardServer" Header="添加 WireGuard 节点" />
+                                    <MenuItem x:Name="menuAddSocksServer" Header="添加 SOCKS 节点" />
+                                    <MenuItem x:Name="menuAddHttpServer" Header="添加 HTTP 节点" />
+                                    <Separator />
+                                    <MenuItem x:Name="menuAddTuicServer" Header="添加 TUIC 节点" />
+                                    <MenuItem x:Name="menuAddAnytlsServer" Header="添加 AnyTLS 节点" />
+                                    <MenuItem x:Name="menuAddNaiveServer" Header="添加 NaiveProxy 节点" />
+                                </MenuItem>
+                            </Menu>
+
+                            <Menu Classes="sideMenu">
+                                <MenuItem Classes="sideItem" Header="↻  订阅管理">
+                                    <MenuItem x:Name="menuSubSetting" Header="订阅分组设置" />
+                                    <Separator />
+                                    <MenuItem x:Name="menuSubUpdate" Header="更新全部订阅" />
+                                    <MenuItem x:Name="menuSubUpdateViaProxy" Header="通过代理更新全部订阅" />
+                                    <MenuItem x:Name="menuSubGroupUpdate" Header="更新当前分组订阅" />
+                                    <MenuItem x:Name="menuSubGroupUpdateViaProxy" Header="通过代理更新当前分组" />
+                                </MenuItem>
+                            </Menu>
+
+                            <Menu Classes="sideMenu">
+                                <MenuItem Classes="sideItem" Header="⚙  网络设置">
+                                    <MenuItem x:Name="menuOptionSetting" Header="参数设置" />
+                                    <MenuItem x:Name="menuRoutingSetting" Header="路由设置" />
+                                    <MenuItem x:Name="menuDNSSetting" Header="DNS 设置" />
+                                    <MenuItem x:Name="menuFullConfigTemplate" Header="完整配置模板" />
+                                    <MenuItem x:Name="menuGlobalHotkeySetting" Header="全局快捷键" IsVisible="{Binding BlIsWindows}" />
+                                    <Separator />
+                                    <MenuItem x:Name="menuRebootAsAdmin" Header="以管理员身份重启" IsVisible="{Binding BlIsWindows}" />
+                                    <MenuItem x:Name="menuSettingsSetUWP" Header="UWP 回环设置" IsVisible="{Binding BlIsWindows}" />
+                                    <MenuItem x:Name="menuClearServerStatistics" Header="清除节点统计" />
+                                    <MenuItem Header="区域预设">
+                                        <MenuItem x:Name="menuRegionalPresetsDefault" Header="默认预设" />
+                                        <MenuItem x:Name="menuRegionalPresetsRussia" Header="俄罗斯预设" />
+                                        <MenuItem x:Name="menuRegionalPresetsIran" Header="伊朗预设" />
+                                    </MenuItem>
+                                </MenuItem>
+                            </Menu>
+
+                            <Menu Classes="sideMenu">
+                                <MenuItem Classes="sideItem" Header="▣  工具箱">
+                                    <MenuItem x:Name="menuBackupAndRestore" Header="备份与恢复" />
+                                    <MenuItem x:Name="menuOpenTheFileLocation" Header="打开程序目录" />
+                                </MenuItem>
+                            </Menu>
+
+                            <Menu Classes="sideMenu">
+                                <MenuItem x:Name="menuHelp" Classes="sideItem" Header="?  帮助与更新">
+                                    <MenuItem x:Name="menuCheckUpdate" Header="检查更新" />
+                                    <Separator />
+                                </MenuItem>
+                            </Menu>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <StackPanel Grid.Row="2" Margin="16,10,16,18">
+                        <Separator Margin="0,6,0,12" Background="#2A3850" />
+                        <TextBlock Margin="8,0,8,8" Foreground="#93A4BD" FontSize="11" Text="SYSTEM" />
+                        <Menu Classes="sideMenu">
+                            <MenuItem x:Name="menuReload" Classes="sideItem" Header="↻  重载核心" />
+                        </Menu>
+                        <Menu Classes="sideMenu">
+                            <MenuItem x:Name="menuPromotion" Classes="sideItem" Header="◉  项目与公告" />
+                        </Menu>
+                        <Menu Classes="sideMenu">
+                            <MenuItem x:Name="menuClose" Classes="sideItem" Header="↪  退出程序" />
+                        </Menu>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main dashboard -->
+            <Grid Grid.Column="1" RowDefinitions="72,Auto,*,Auto">
+                <Border
+                    Grid.Row="0"
+                    Padding="22,0"
+                    Background="White"
+                    BorderBrush="#E4EAF2"
+                    BorderThickness="0,0,0,1">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Foreground="#172033" FontSize="20" FontWeight="Bold" Text="代理控制台" />
+                            <TextBlock
+                                Margin="0,3,0,0"
+                                Foreground="#667085"
+                                FontSize="12"
+                                Text="节点、订阅、路由、DNS、TUN、连接与核心状态集中管理" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Orientation="Horizontal">
+                            <Button Classes="quickAction" Command="{Binding AddServerViaClipboardCmd}" Content="粘贴导入" />
+                            <Button Classes="quickAction" Command="{Binding SubUpdateCmd}" Content="更新订阅" />
+                            <Button Classes="quickAction" Command="{Binding ReloadCmd}" Content="重载核心" />
+                            <Button
+                                x:Name="btnNewUpdate"
+                                Classes="quickAction"
+                                Background="#E8F1FF"
+                                Foreground="#2979FF"
+                                Content="发现新版本"
+                                IsVisible="False" />
+                            <ContentControl x:Name="conTheme" Margin="4,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="1" Margin="18,16,18,12" Classes="card">
+                    <Grid ColumnDefinitions="1.15*,1.15*,1.7*,Auto">
+                        <StackPanel Grid.Column="0" Margin="0,0,18,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="32" Height="32" Background="#EEF2F7" CornerRadius="8">
+                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" Text="PC" />
+                                </Border>
+                                <StackPanel Margin="10,0,0,0">
+                                    <TextBlock Classes="metricTitle" Text="直连公网 IP" />
+                                    <TextBlock Classes="metricValue" Text="{Binding IpCheckViewModel.DirectIp}" />
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Margin="42,8,0,0" Orientation="Horizontal">
+                                <TextBlock Foreground="#667085" Text="地区：" />
+                                <TextBlock Foreground="#172033" Text="{Binding IpCheckViewModel.DirectCountry}" />
+                                <TextBlock Margin="18,0,0,0" Foreground="#667085" Text="延迟：" />
+                                <TextBlock Foreground="#172033" Text="{Binding IpCheckViewModel.DirectLatency}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <Border Grid.Column="1" Padding="18,0" BorderBrush="#E4EAF2" BorderThickness="1,0,0,0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="32" Height="32" Background="#E8F1FF" CornerRadius="8">
+                                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#2979FF" FontSize="18" Text="IP" />
+                                    </Border>
+                                    <StackPanel Margin="10,0,0,0">
+                                        <TextBlock Classes="metricTitle" Text="代理出口 IP" />
+                                        <TextBlock Classes="metricValue" Text="{Binding IpCheckViewModel.ProxyIp}" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Margin="42,8,0,0" Orientation="Horizontal">
+                                    <TextBlock Foreground="#667085" Text="地区：" />
+                                    <TextBlock Foreground="#172033" Text="{Binding IpCheckViewModel.ProxyCountry}" />
+                                    <TextBlock Margin="18,0,0,0" Foreground="#667085" Text="延迟：" />
+                                    <TextBlock Foreground="#172033" Text="{Binding IpCheckViewModel.ProxyLatency}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Padding="18,0" BorderBrush="#E4EAF2" BorderThickness="1,0,0,0">
+                            <StackPanel VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="9" Height="9" Margin="0,0,8,0" Fill="#2979FF" />
+                                    <TextBlock
+                                        Foreground="#172033"
+                                        FontSize="15"
+                                        FontWeight="SemiBold"
+                                        Text="{Binding IpCheckViewModel.ProxyStatus}" />
+                                </StackPanel>
+                                <TextBlock
+                                    Margin="0,6,0,0"
+                                    Foreground="#667085"
+                                    FontSize="12"
+                                    Text="{Binding IpCheckViewModel.ProxyStatusDetail}"
+                                    TextTrimming="CharacterEllipsis"
+                                    ToolTip.Tip="{Binding IpCheckViewModel.ProxyStatusDetail}" />
+                                <TextBlock Margin="0,5,0,0" Foreground="#98A2B3" FontSize="11" Text="{Binding IpCheckViewModel.LastChecked}" />
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel Grid.Column="3" Margin="18,0,0,0" VerticalAlignment="Center">
+                            <Button
+                                MinWidth="112"
+                                Height="38"
+                                Padding="14,0"
+                                Background="#2979FF"
+                                BorderThickness="0"
+                                Command="{Binding IpCheckViewModel.RefreshCmd}"
+                                CornerRadius="8"
+                                Foreground="White"
+                                Content="重新检测" />
+                            <ProgressBar
+                                Height="3"
+                                Margin="0,8,0,0"
+                                IsIndeterminate="{Binding IpCheckViewModel.IsChecking}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border
+                    Grid.Row="2"
+                    Margin="18,0,18,12"
+                    Padding="8"
+                    Background="White"
+                    BorderBrush="#E4EAF2"
+                    BorderThickness="1"
+                    CornerRadius="12">
+                    <Grid>
+                        <Grid x:Name="gridMain" ColumnDefinitions="1.25*,7,1*" IsVisible="False">
+                            <ContentControl x:Name="tabProfiles" Grid.Column="0" />
+                            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="#E9EDF3" />
+                            <TabControl x:Name="tabMain" Grid.Column="2">
+                                <TabItem x:Name="tabMsgView" Header="运行日志" />
+                                <TabItem x:Name="tabClashProxies" Header="代理组" />
+                                <TabItem x:Name="tabClashConnections" Header="活动连接" />
+                            </TabControl>
+                        </Grid>
+
+                        <Grid x:Name="gridMain1" IsVisible="False" RowDefinitions="1.25*,7,1*">
+                            <ContentControl x:Name="tabProfiles1" Grid.Row="0" />
+                            <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" Background="#E9EDF3" />
+                            <TabControl x:Name="tabMain1" Grid.Row="2" TabStripPlacement="Left">
+                                <TabItem x:Name="tabMsgView1" Header="运行日志" />
+                                <TabItem x:Name="tabClashProxies1" Header="代理组" />
+                                <TabItem x:Name="tabClashConnections1" Header="活动连接" />
+                            </TabControl>
+                        </Grid>
+
+                        <Grid x:Name="gridMain2" IsVisible="False">
+                            <TabControl x:Name="tabMain2" TabStripPlacement="Left">
+                                <TabItem x:Name="tabProfiles2" Header="节点列表" />
+                                <TabItem x:Name="tabMsgView2" Header="运行日志" />
+                                <TabItem x:Name="tabClashProxies2" Header="代理组" />
+                                <TabItem x:Name="tabClashConnections2" Header="活动连接" />
+                            </TabControl>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="3" Background="White" BorderBrush="#E4EAF2" BorderThickness="0,1,0,0">
+                    <ContentControl x:Name="contentStatusBarView" />
+                </Border>
+            </Grid>
+        </Grid>
+    </dialogHost:DialogHost>
+</Window>
